@@ -6,9 +6,9 @@
 - [x] AGENTS·README·요구사항·API·구조·로드맵·상태·개발 기록 작성
 - [x] 개인정보 제외 규칙·VS Code workspace 추가
 - [x] 링크·JSON·변경 파일·민감정보 검사 결과 기록
-- [ ] 로컬 커밋·실제 SHA 기록
-- [ ] GitHub 업데이트·원격 SHA 확인
-- [ ] Notion 문서 저장·재조회
+- [x] 로컬 커밋·실제 SHA 기록
+- [x] GitHub 업데이트·원격 SHA 확인
+- [x] Notion 문서 저장·재조회
 - [x] VS Code 작업 폴더 열림 확인 (창 제목 확인, 화면 캡처는 시간 초과)
 
 ## 구현 시작 전

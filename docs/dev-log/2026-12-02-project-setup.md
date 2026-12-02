@@ -29,3 +29,11 @@ UPS 공식 OAuth/Rating/Shipping/Tracking/AddressValidation과 Billing 안내를
 ## 외부 반영·커밋
 
 GitHub 업데이트는 승인됨, 원격 확인 대기. 기존 Notion 개발 기록 대상은 404. 새 문서는 별도 비공개 초안으로 생성·확인하며 기존 자동화 설명서를 덮어쓰지 않는다. 초기 세팅 커밋 후 후속 기록에 실제 SHA와 최종 결과를 남긴다.
+
+### 최종 확인 · 2026-12-02T13:52:43-08:00
+
+위 대기 상태는 이 확인으로 갱신한다. 초기 세팅 커밋 `6d11bdd9f33e9bfa1f1bb00b1c643c36dd3129b3` 생성, GitHub main 일반 푸시 성공, ls-remote 동일 SHA 확인. force push·기존 이력 재작성 없음.
+
+Notion 반영 완료: https://app.notion.com/p/42a5389c4d398151bf87ea2b10f98e6b . 식별자 `docs/ups-api-guide.md`와 실제 커밋·Client Secret 설명·다음 단계의 저장 내용을 재조회로 확인했다. 프로젝트 시작/API 설명의 별도 비공개 초안이며 기존 자동화 설명서는 수정하지 않았다. 패널 열기 요청 성공, 실제 렌더링의 시각 검증은 하지 않았다.
+
+정리 후 staged diff --check 통과 및 추가 내용의 민감 패턴 발견 0건. 0단계 준비 완료, 1단계 기술·데이터 계약 결정이 다음 작업이다. 실제 기능 구현·연결 테스트는 아직 없다.
