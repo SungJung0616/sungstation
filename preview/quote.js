@@ -1,15 +1,53 @@
-// Offline fixtures only. Live negotiated charges and customer policy belong on the server.
-const sampleRateCents = { '03': 1000, '02': 2400 };
-const markupPercent = { a: 10, b: 15 };
+// UPS 2026 US Ground Daily Rates preview, p. 26. Rows: pounds; columns: zones 2–8; cents.
+const rates = [
+  [1199,1238,1351,1410,1460,1483,1503],
+  [1285,1415,1546,1579,1649,1718,1740],
+  [1338,1491,1608,1693,1765,1828,1914],
+  [1376,1500,1680,1789,1839,1963,2051],
+  [1419,1571,1715,1865,1945,2054,2172],
+  [1424,1572,1740,1874,1946,2055,2173],
+  [1504,1598,1786,1926,1972,2100,2244],
+  [1547,1657,1838,1980,2051,2191,2342],
+  [1569,1681,1839,1998,2095,2275,2467],
+  [1591,1698,1875,2046,2119,2383,2629],
+  [1695,1753,1917,2095,2198,2592,2859],
+  [1711,1828,1936,2113,2275,2716,2970],
+  [1718,1834,1945,2138,2346,2870,3114],
+  [1795,1886,1979,2207,2483,3087,3369],
+  [1796,1911,2007,2268,2620,3160,3525],
+  [1842,1981,2043,2325,2726,3350,3681],
+  [1855,2022,2066,2390,2819,3495,3701],
+  [1875,2053,2087,2504,2966,3628,3989],
+  [1919,2146,2187,2614,3042,3698,4184],
+  [1920,2147,2188,2697,3147,3835,4333],
+  [2002,2231,2305,2749,3266,3969,4465],
+  [2003,2269,2385,2843,3399,4115,4661],
+  [2004,2295,2434,2874,3528,4214,4847],
+  [2075,2407,2564,3049,3723,4356,5123],
+  [2081,2414,2575,3087,3803,4596,5281],
+  [2182,2499,2683,3214,3942,4783,5500],
+  [2243,2558,2736,3268,4101,4872,5592],
+  [2295,2619,2842,3452,4300,5091,5806],
+  [2298,2669,2885,3457,4423,5206,5961],
+  [2320,2734,2994,3595,4495,5232,6208],
+  [2427,2797,3064,3648,4602,5427,6407],
+  [2428,2798,3065,3649,4626,5428,6477],
+  [2437,2840,3203,3820,4892,5607,6653],
+  [2438,2904,3305,3954,4918,5774,6971],
+  [2483,3036,3387,4018,5002,5923,7021]
+];
 const field = id => document.getElementById(id);
-const money = cents => (cents / 100).toLocaleString('en-US', {style:'currency', currency:'USD'});
 function refresh() {
-  const client = field('client'), service = field('service'), boxes = field('boxes');
-  const unit = Math.round(sampleRateCents[service.value] * (100 + markupPercent[client.value]) / 100);
-  field('customer').textContent = client.selectedOptions[0].text;
-  field('method').textContent = service.selectedOptions[0].text;
-  field('unit').textContent = money(unit);
-  field('total').textContent = boxes.validity.valid ? money(unit * boxes.valueAsNumber) : '1~99개 입력';
+  const inputs = ['weight','length','width','height'].map(field);
+  const valid = inputs.every(input => input.validity.valid && Number.isFinite(input.valueAsNumber));
+  const [weight,length,width,height] = inputs.map(input => input.valueAsNumber);
+  const dimensional = Math.ceil(length * width * height / 139);
+  const pounds = Math.max(Math.ceil(weight), dimensional);
+  const base = valid && rates[pounds - 1]?.[Number(field('zone').value) - 2];
+  field('dim').textContent = valid ? dimensional + ' lb' : '—';
+  field('bill').textContent = valid ? pounds + ' lb' : '—';
+  field('total').textContent = base ? (Math.round(base * (100 + Number(field('client').value)) / 100) / 100).toLocaleString('en-US',{style:'currency',currency:'USD'}) : '—';
+  field('note').textContent = !valid ? '무게는 0.01 lb 단위, 치수는 1 in 단위로 입력하세요.' : !base ? '이 미리보기는 적용 무게 35 lb까지 지원합니다.' : '';
 }
 document.addEventListener('input', refresh);
 refresh();
