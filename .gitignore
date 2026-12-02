@@ -1,3 +1,23 @@
 # .gitignore 파일에 추가할 내용
 .env
 node_modules
+
+# Local-only shipping/customer data and credentials
+private/
+.env.*
+!.env.example
+*credentials*.json
+*token*.json
+*.pem
+*.key
+*.p12
+*.pfx
+*.sqlite*
+*.db
+*.db-*
+*.log
+mail-data/
+attachments/
+exports/
+coverage/
+.DS_Store
